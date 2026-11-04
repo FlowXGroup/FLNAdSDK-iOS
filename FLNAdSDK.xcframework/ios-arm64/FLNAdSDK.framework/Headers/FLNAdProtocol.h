@@ -35,6 +35,11 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol FLNAdProtocol <NSObject>
 
 @optional
+
+/// 本次广告请求 ID；load 成功后可读，未成功可能为 nil。
+@property (nonatomic, copy, readonly, nullable) NSString *requestId;
+
+
 /**
  *  竞胜之后调用，需要在调用广告 show 之前调用。
  *

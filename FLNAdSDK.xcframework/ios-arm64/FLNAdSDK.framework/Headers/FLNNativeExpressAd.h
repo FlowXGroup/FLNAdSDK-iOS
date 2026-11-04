@@ -6,7 +6,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <FLNAdSDK/FLNAdProtocol.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -72,7 +71,7 @@ NS_ASSUME_NONNULL_BEGIN
  * 原生模板广告类
  * 用于加载原生模板广告
  */
-@interface FLNNativeExpressAd : NSObject<FLNAdProtocol>
+@interface FLNNativeExpressAd : NSObject
 
 /**
  * 原生模板广告代理对象

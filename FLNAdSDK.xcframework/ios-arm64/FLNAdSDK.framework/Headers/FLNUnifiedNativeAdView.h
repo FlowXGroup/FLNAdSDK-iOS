@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class FLNUnifiedNativeAdView;
 
-@protocol FLNUnifiedNativeAdViewDelegate <FLNAdProtocol>
+@protocol FLNUnifiedNativeAdViewDelegate <NSObject>
 
 @optional
 /**

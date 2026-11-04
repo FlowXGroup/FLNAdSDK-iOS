@@ -23,7 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)fln_unifiedNativeAdLoaded:(NSArray<FLNUnifiedNativeAdDataObject *> * _Nullable)unifiedNativeAdDataObjects error:(NSError * _Nullable)error;
 @end
 
-@interface FLNUnifiedNativeAd : NSObject<FLNAdProtocol>
+@interface FLNUnifiedNativeAd : NSObject
 
 
 @property (nonatomic, weak) id<FLNUnifiedNativeAdDelegate> delegate;

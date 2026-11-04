@@ -134,7 +134,7 @@
         [self.adPool addObject:adView];
         
         NSInteger price = adView.eCPM;
-        [nativeExpressAd sendLossNotificationWithInfo:@{
+        [adView sendLossNotificationWithInfo:@{
             @"winner_price": @(price),
         }];
     }
