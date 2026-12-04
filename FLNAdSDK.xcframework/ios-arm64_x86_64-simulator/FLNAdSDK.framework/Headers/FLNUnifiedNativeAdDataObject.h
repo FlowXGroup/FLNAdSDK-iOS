@@ -1,9 +1,6 @@
 //
 //  FLNUnifiedNativeAdDataObject.h
-//  FLNMobSDK
-//
-//  Created by nimomeng on 2018/10/10.
-//  Copyright © 2018 Tencent. All rights reserved.
+//  FLNAdSDK
 //
 
 #import <Foundation/Foundation.h>

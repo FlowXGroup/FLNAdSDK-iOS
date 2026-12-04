@@ -1,0 +1,6 @@
+framework module FLNAdSDK {
+  umbrella header "FLNAdSDK.h"
+  export *
+
+  module * { export * }
+}

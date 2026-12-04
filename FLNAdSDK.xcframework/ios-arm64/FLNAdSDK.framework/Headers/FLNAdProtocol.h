@@ -30,6 +30,7 @@ NS_ASSUME_NONNULL_BEGIN
    201 缺少竞价价格
    202 出价低于底价
    203 竞价失败
+   204 超时竞败
    900 其他原因
  */
 @protocol FLNAdProtocol <NSObject>

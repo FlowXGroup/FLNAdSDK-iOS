@@ -6,11 +6,13 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <FLNAdSDK/FLNAdProtocol.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @class FLNNativeExpressAd;
 @class FLNNativeExpressAdView;
+@class UIViewController;
 
 /**
  * 原生模板广告代理协议
@@ -103,12 +105,6 @@ NS_ASSUME_NONNULL_BEGIN
  * @param count 要加载的广告数量
  */
 - (void)loadAd:(NSInteger)count;
-
-/**
- * 广告是否准备就绪
- * @return YES 表示广告可以展示
- */
-- (BOOL)isReady;
 
 @end
 

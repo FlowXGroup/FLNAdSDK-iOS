@@ -131,11 +131,12 @@
     NSLog(@" 广告 RenderSuccess");
     
     for (FLNNativeExpressAdView *adView in nativeExpressAdViews) {
+        adView.viewController = self;
         [self.adPool addObject:adView];
-        
-        NSInteger price = adView.eCPM;
+
+        NSString *price = [NSString stringWithFormat:@"%g", (double)adView.eCPM];
         [adView sendLossNotificationWithInfo:@{
-            @"winner_price": @(price),
+            @"winner_price": price,
         }];
     }
     

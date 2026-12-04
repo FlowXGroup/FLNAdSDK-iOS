@@ -53,6 +53,18 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)splashAdClicked:(FLNSplashAd *)splashAd;
 
 /**
+ * 点击后打开的落地页已关闭
+ * @param splashAd 开屏广告对象
+ */
+- (void)splashAdDidCloseLandingPage:(FLNSplashAd *)splashAd;
+
+/**
+ * 点击后成功跳到其他 App，应用进入后台时回调
+ * @param splashAd 开屏广告对象
+ */
+- (void)splashAdApplicationWillEnterBackground:(FLNSplashAd *)splashAd;
+
+/**
  * 开屏广告关闭回调
  * @param splashAd 开屏广告对象
  */
@@ -119,6 +131,11 @@ NS_ASSUME_NONNULL_BEGIN
  * @param bottomView 贴屏幕底部；传 nil 则全屏。有值时高度取该 view 自身高度，且不超过屏高的 25%
  */
 - (void)showAdInWindow:(UIWindow *)window withBottomView:(UIView * _Nullable)bottomView;
+
+/**
+ * 关闭开屏
+ */
+- (void)closeAd;
 
 @end
 

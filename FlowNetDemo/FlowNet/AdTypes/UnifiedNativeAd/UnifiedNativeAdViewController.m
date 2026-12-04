@@ -364,9 +364,9 @@
             [self appendLog:@"检测到图片素材"];
         }
         [self buildAdViewWithData:obj];
-        NSInteger price = obj.eCPM;
+        NSString *price = [NSString stringWithFormat:@"%g", (double)obj.eCPM];
         [obj sendLossNotificationWithInfo:@{
-            @"winner_price": @(price),
+            @"winner_price": price,
         }];
     }
 }
