@@ -1,6 +1,6 @@
-# ADN-SDK 6.2.3.11 集成说明（iOS）
+# ADN-SDK 6.2.3.12 集成说明（iOS）
 
-**SDK 版本：** 6.2.3.11  
+**SDK 版本：** 6.2.3.12  
 **交付形态：** `FLNAdSDK.xcframework`  
 **最低系统：** iOS 12  
 **架构：** 真机 `arm64`；模拟器 `arm64` / `x86_64`
@@ -55,7 +55,7 @@
 `Podfile`：
 
 ```ruby
-pod 'FLNAdSDK', :git => 'https://github.com/FlowXGroup/FLNAdSDK-iOS.git', :tag => '6.2.3.11'
+pod 'FLNAdSDK', :git => 'https://github.com/FlowXGroup/FLNAdSDK-iOS.git', :tag => '6.2.3.12'
 ```
 
 ```bash
@@ -652,7 +652,7 @@ pod install
 1. **先初始化再请求广告**  
 2. 开屏使用真实可用的 `UIWindow`；激励 / 插屏使用当前可 present 的 ViewController  
 3. 自渲染未 register、广告过期 / 已展示或无效数据会导致不计费 / 点击无效  
-4. 可通过 `[FLNAdSDKManager sdkVersion]` 确认版本（本包为 `6.2.3.11`）
+4. 可通过 `[FLNAdSDKManager sdkVersion]` 确认版本（本包为 `6.2.3.12`）
 
 ---
 

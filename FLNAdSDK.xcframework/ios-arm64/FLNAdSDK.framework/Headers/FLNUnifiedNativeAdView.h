@@ -55,11 +55,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, readonly) FLNUnifiedNativeAdDataObject *dataObject;
 
 /**
- 广告 LogoView，自动生成，可自定义布局
- */
-//@property (nonatomic, strong, readonly) FLNLogoView *logoView;
-
-/**
  广告 View 时间回调对象
  */
 @property (nonatomic, weak) id<FLNUnifiedNativeAdViewDelegate> delegate;

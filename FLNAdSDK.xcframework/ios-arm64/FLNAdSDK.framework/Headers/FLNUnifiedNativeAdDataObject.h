@@ -88,6 +88,16 @@ NS_ASSUME_NONNULL_BEGIN
  该字段在部分广告类型中可能为空
  */
 @property (nonatomic, readonly) NSString * _Nullable callToAction;
+
+/**
+ 广告标识，需由开发者自行添加到广告视图并设置位置，已带默认尺寸（55×19），可自行修改宽高
+ */
+@property (nonatomic, strong, readonly) UIView *logoView;
+
+/**
+ 灰色「广告」标识，需由开发者自行添加到广告视图并设置位置，已带默认尺寸（55×22），可自行修改宽高
+ */
+@property (nonatomic, strong, readonly) UIView *grayLogoView;
  
  
 

@@ -2,13 +2,13 @@
 
 iOS 广告 SDK（XCFramework 二进制分发）。
 
-**版本：** 6.2.3.11  
+**版本：** 6.2.3.12  
 **最低系统：** iOS 12.0
 
 ## 安装（CocoaPods）
 
 ```ruby
-pod 'FLNAdSDK', :git => 'https://github.com/FlowXGroup/FLNAdSDK-iOS.git', :tag => '6.2.3.11'
+pod 'FLNAdSDK', :git => 'https://github.com/FlowXGroup/FLNAdSDK-iOS.git', :tag => '6.2.3.12'
 ```
 
 ```bash
@@ -35,7 +35,7 @@ Demo 用本目录的本地 pod（`FlowNetDemo/Podfile` 里 `:path => '../'`）�
 
 ## 接入说明
 
-详见同目录《ADN-SDK 6.2.3.11 集成说明（iOS）.pdf》。
+详见同目录《ADN-SDK 6.2.3.12 集成说明（iOS）.pdf》。
 
 ## 合规与隐私
 
