@@ -34,6 +34,19 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)splashAdLoadFail:(FLNSplashAd *)splashAd error:(NSError *_Nullable)error;
 
 /**
+ * 开屏广告渲染成功回调（素材已就绪，可调用展示方法）
+ * @param splashAd 开屏广告对象
+ */
+- (void)splashAdRenderSuccess:(FLNSplashAd *)splashAd;
+
+/**
+ * 开屏广告渲染失败回调
+ * @param splashAd 开屏广告对象
+ * @param error 错误信息
+ */
+- (void)splashAdRenderFail:(FLNSplashAd *)splashAd error:(NSError *_Nullable)error;
+
+/**
  * 开屏广告展示成功回调
  * @param splashAd 开屏广告对象
  */
