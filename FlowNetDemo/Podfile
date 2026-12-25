@@ -1,9 +1,10 @@
-platform :ios, '13.0'
+platform :ios, '15.0'
 
 install! 'cocoapods', :warn_for_unused_master_specs_repo => false
 
 target 'FlowNetDemo' do
-  # 引用同目录 podspec，链接本仓 xcframework
+  # 从 GitHub 发版仓拉取（需已 push 对应 tag，且仓内含 FLNAdSDK.xcframework）
+  # pod 'FLNAdSDK', :git => 'https://github.com/FlowXGroup/FLNAdSDK-iOS.git', :tag => '6.2.4.1'
   pod 'FLNAdSDK', :path => '../'
   pod 'Masonry'
 
@@ -12,5 +13,16 @@ target 'FlowNetDemo' do
   end
 
   target 'FlowNetDemoUITests' do
+  end
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      version = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if version.nil? || version.to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
   end
 end

@@ -144,10 +144,10 @@
 #pragma mark - FLNInterstitialAdDelegate
 
 - (void)interstitialAdDidLoad:(FLNInterstitialAd *)interstitialAd {
-    NSString *price = [NSString stringWithFormat:@"%g", (double)interstitialAd.eCPM];
-    [self log:[NSString stringWithFormat:@"%@ eCPM:%@", NSStringFromSelector(_cmd), price]];
+    [self log:[NSString stringWithFormat:@"%@ eCPM:%ld", NSStringFromSelector(_cmd), (long)interstitialAd.eCPM]];
+    NSInteger price = interstitialAd.eCPM;
     [interstitialAd sendLossNotificationWithInfo:@{
-        @"winner_price": price,
+        @"winner_price": [NSString stringWithFormat:@"%ld", (long)price],
     }];
 }
 

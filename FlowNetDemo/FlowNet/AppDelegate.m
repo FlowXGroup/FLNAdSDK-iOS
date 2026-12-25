@@ -6,7 +6,6 @@
 //
 
 #import "AppDelegate.h"
-#import "ViewController.h"
 #import "FLNDemoAdConfig.h"
 
 #import <FLNAdSDK/FLNAdSDKManager.h>
@@ -19,33 +18,27 @@
 
 @implementation AppDelegate
 
-
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Override point for customization after application launch.
-    self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-
     [self initAdSDK];
-    
-    UIViewController*  rootVC = [[ViewController alloc] init];
- 
-    UINavigationController* navigationVC = [[UINavigationController alloc] initWithRootViewController:rootVC];
-    self.window.rootViewController = navigationVC;
-    navigationVC.navigationBar.hidden = NO;
-
-    [self.window makeKeyAndVisible];
     return YES;
 }
 
+- (UISceneConfiguration *)application:(UIApplication *)application
+configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession
+                              options:(UISceneConnectionOptions *)options {
+    return [[UISceneConfiguration alloc] initWithName:@"Default Configuration"
+                                          sessionRole:connectingSceneSession.role];
+}
+
 - (void)initAdSDK {
- 
-    NSString * version = [FLNAdSDKManager sdkVersion];
-    NSLog(@"sdkVersion %@",version);
-    
-    FLNInitConfig * config = [[FLNInitConfig alloc] init];
+    NSString *version = [FLNAdSDKManager sdkVersion];
+    NSLog(@"sdkVersion %@", version);
+
+    FLNInitConfig *config = [[FLNInitConfig alloc] init];
     config.appId = kFLNDemoAppId;
-    config.userId= @"";
+    config.userId = @"";
     [[FLNAdSDKManager sharedInstance] startWithConfig:config
-                                   completionHandler:^(BOOL success, NSError * _Nullable error) {
+                                    completionHandler:^(BOOL success, NSError *_Nullable error) {
         if (success) {
             NSLog(@"[FLNAdSDK] start success, appId=%@", [[FLNAdSDKManager sharedInstance] getAppId]);
         } else {
@@ -53,7 +46,6 @@
         }
     }];
 }
-
 
 - (void)applicationDidBecomeActive:(UIApplication *)application {
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
@@ -82,8 +74,8 @@
                         break;
                 }
             }];
-        } else {
         }
     }
 }
+
 @end

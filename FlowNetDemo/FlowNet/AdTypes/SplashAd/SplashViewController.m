@@ -197,10 +197,10 @@
 
 - (void)splashAdDidLoad:(FLNSplashAd *)splashAd {
     [self log:[NSString stringWithFormat:@"%@ splashAd", NSStringFromSelector(_cmd)]];
-    NSString *price = [NSString stringWithFormat:@"%g", (double)splashAd.eCPM];
-    [self log:[NSString stringWithFormat:@"ecpm %@ 分", price]];
+    [self log:[NSString stringWithFormat:@"ecpm %ld 分", (long)splashAd.eCPM]];
+    NSInteger price = splashAd.eCPM;
     [splashAd sendLossNotificationWithInfo:@{
-        @"winner_price": price,
+        @"winner_price": [NSString stringWithFormat:@"%ld", (long)price],
     }];
 }
 

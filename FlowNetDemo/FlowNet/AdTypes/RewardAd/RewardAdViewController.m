@@ -147,10 +147,10 @@
 #pragma mark - FLNRewardAdDelegate
 
 - (void)rewardVideoAdDidLoad:(FLNRewardAd *)rewardedAd {
-    NSString *price = [NSString stringWithFormat:@"%g", (double)rewardedAd.eCPM];
-    [self log:[NSString stringWithFormat:@"%@ eCPM:%@", NSStringFromSelector(_cmd), price]];
+    [self log:[NSString stringWithFormat:@"%@ eCPM:%ld", NSStringFromSelector(_cmd), (long)rewardedAd.eCPM]];
+    NSInteger price = rewardedAd.eCPM;
     [rewardedAd sendLossNotificationWithInfo:@{
-        @"winner_price": price,
+        @"winner_price": [NSString stringWithFormat:@"%ld", (long)price],
     }];
 }
 

@@ -335,14 +335,6 @@
         make.height.mas_equalTo(40);
     }];
 
-    [adView addSubview:data.logoView];
-    [data.logoView mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.left.equalTo(mediaView).offset(6);
-        make.bottom.equalTo(mediaView).offset(-6);
-        make.width.mas_equalTo(55);
-        make.height.mas_equalTo(22);
-    }];
-
     [adView layoutIfNeeded];
     [adView registerDataObject:data clickableViews:@[ mediaView, iconImageView, titleLabel, descLabel, ctaButton ]];
     [self appendLog:[NSString stringWithFormat:@"已绑定广告 eCPM:%ld 标题:%@", (long)data.eCPM, data.title ?: @""]];
@@ -372,9 +364,9 @@
             [self appendLog:@"检测到图片素材"];
         }
         [self buildAdViewWithData:obj];
-        NSString *price = [NSString stringWithFormat:@"%g", (double)obj.eCPM];
+        NSInteger price = obj.eCPM;
         [obj sendLossNotificationWithInfo:@{
-            @"winner_price": price,
+            @"winner_price": [NSString stringWithFormat:@"%ld", (long)price],
         }];
     }
 }
