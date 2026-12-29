@@ -67,7 +67,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
 
- @warning 调用方法之前请先判断[dataObject isAdValid]是否为YES，当为NO时调用不生效
+ @warning 首次展示前请确认 dataObject.isAdValid 为 YES。列表复用时，未过期的已展示广告仍需重新调用本方法，否则点击会失效。
  @warning 需要注意的是 -[FLNUnifiedNativeAdView registerDataObject:clickableViews:]方法需要避免重复多次调用的情况
  @warning 当广告不需要展示并且销毁的时候，需要调用 -[FLNUnifiedNativeAdView unregisterDataObject]方法，即registerDataObject方法需要与unregisterDataObject方法成对调用
 
